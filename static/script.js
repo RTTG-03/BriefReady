@@ -73,14 +73,13 @@ function showChecklist(items) {
         checkbox.type = "checkbox";
         checkbox.checked = item.completed;
 
-        const text = document.createElement("span");
-        text.textContent = item.task;
+        const text = document.createElement("input");
+        text.type = "text";
+        text.value = item.task;
+        text.className = "editable-checklist-task";
 
         checkbox.addEventListener("change", () => {
-            text.classList.toggle(
-                "completed-task",
-                checkbox.checked
-            );
+            text.classList.toggle("completed-task", checkbox.checked);
         });
 
         label.append(checkbox, text);
@@ -191,7 +190,7 @@ function createProjectReport() {
     data.deliverables =
       document.getElementById("deliverablesList").value
       .split("\n").filter(x => x.trim());
-      
+
     data.brief.overview =
     document.getElementById("generatedBrief").value;
 
@@ -374,4 +373,47 @@ document.getElementById("printReport").addEventListener("click", () => {
         printWindow.focus();
         printWindow.print();
     };
+});
+document.getElementById("saveBrief").addEventListener("click", () => {
+
+    if (!latestAnalysis) {
+        message.textContent = "Please analyse a project first.";
+        return;
+    }
+
+    // Save edited overview
+    latestAnalysis.brief.overview =
+        document.getElementById("generatedBrief").value;
+
+    // Save edited text sections
+    latestAnalysis.questions =
+        document.getElementById("questionsList").value
+        .split("\n").filter(item => item.trim());
+
+    latestAnalysis.brief.scope =
+        document.getElementById("scopeList").value
+        .split("\n").filter(item => item.trim());
+
+    latestAnalysis.brief.pending =
+        document.getElementById("pendingList").value
+        .split("\n").filter(item => item.trim());
+
+    latestAnalysis.deliverables =
+        document.getElementById("deliverablesList").value
+        .split("\n").filter(item => item.trim());
+
+    // Save edited checklist
+    latestAnalysis.checklist = [
+        ...document.querySelectorAll("#checklist .checklist-item")
+    ].map(label => {
+        const checkbox = label.querySelector('input[type="checkbox"]');
+        const taskInput = label.querySelector('input[type="text"]');
+
+        return {
+            task: taskInput.value,
+            completed: checkbox.checked
+        };
+    });
+
+    message.textContent = "✓ Changes saved successfully!";
 });
