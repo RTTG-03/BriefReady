@@ -1,0 +1,4 @@
+Flask
+adaption
+python-dotenv
+gunicorn
