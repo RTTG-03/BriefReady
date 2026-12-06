@@ -172,6 +172,11 @@ Return valid JSON only.
     except Exception as e:
         print("AI RAW OUTPUT:", response.output_text)
         raise ValueError(f"AI returned invalid JSON: {e}")
+    result["deliverables"] = result.get(
+        "deliverables",
+        result.get("brief", {}).get("next_steps", [])
+    )
+    
     result["checklist"] = [
         {"task": task, "completed": False}
         for task in result["deliverables"]

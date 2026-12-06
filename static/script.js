@@ -206,10 +206,10 @@ function createProjectReport() {
     const checklist = [...document.querySelectorAll(
         "#checklist .checklist-item"
     )].map(label => {
-        const checkbox = label.querySelector("input");
-        const span = label.querySelector("span");
+        const checkbox = label.querySelector('input[type="checkbox"]');
+        const text = label.querySelector('input[type="text"]');
 
-        return `<li>${checkbox.checked ? "✓" : "□"} ${escapeHTML(span.textContent)}</li>`;
+        return `<li>${checkbox.checked ? "✓" : "□"} ${escapeHTML(text.value)}</li>`;
     }).join("");
 
     return `
