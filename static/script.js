@@ -53,13 +53,12 @@ function showEvidence(id, items) {
 
 function showList(id, items) {
     const list = document.getElementById(id);
-    list.replaceChildren();
 
-    items.forEach(item => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        list.appendChild(li);
-    });
+    list.value = (items || []).map(item =>
+        typeof item === "string"
+            ? item
+            : item.requirement || item.task || ""
+    ).join("\n");
 }
 
 function showChecklist(items) {
@@ -116,6 +115,14 @@ analyzeBtn.addEventListener("click", async function () {
             })
         });
 
+        const contentType = response.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+
+            throw new Error(
+                "Server returned HTML instead of JSON. Check Render logs."
+            );
+        }
+
         const data = await response.json();
         latestAnalysis = data;
 
@@ -133,8 +140,8 @@ analyzeBtn.addEventListener("click", async function () {
         showList("pendingList", data.brief.pending);
         showList("deliverablesList", data.deliverables);
 
-        document.getElementById("generatedBrief").textContent =
-            data.brief.overview;
+        document.getElementById("generatedBrief").value =
+        data.brief.overview;
 
         showChecklist(data.checklist);
 
@@ -166,6 +173,27 @@ function createProjectReport() {
     }
 
     const data = latestAnalysis;
+    data.brief.overview =
+      document.getElementById("generatedBrief").value;
+    
+    data.questions =
+      document.getElementById("questionsList").value
+      .split("\n").filter(x => x.trim());
+
+    data.brief.scope =
+      document.getElementById("scopeList").value
+      .split("\n").filter(x => x.trim());
+
+    data.brief.pending =
+      document.getElementById("pendingList").value
+      .split("\n").filter(x => x.trim());
+
+    data.deliverables =
+      document.getElementById("deliverablesList").value
+      .split("\n").filter(x => x.trim());
+      
+    data.brief.overview =
+    document.getElementById("generatedBrief").value;
 
     const section = (title, items) => `
         <h2>${title}</h2>

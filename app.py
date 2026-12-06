@@ -326,9 +326,9 @@ def analyze():
         return jsonify(result)
     except Exception as e:
         app.logger.exception("Analysis failed")
-    return jsonify({
-        "error": str(e)
-    }), 500
+        return jsonify({
+            "error": str(e)
+        }), 500
 
 
 
