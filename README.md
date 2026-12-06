@@ -1,5 +1,6 @@
 
 # BriefReady
+https://briefready-panr.onrender.com
 
 **AI-Powered Project Requirement Analysis Tool**
 
@@ -99,3 +100,4 @@ Never upload your `.env` file or expose your API key publicly.
 ## Author
 
 BriefReady Project
+

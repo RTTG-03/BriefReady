@@ -2,3 +2,4 @@ Flask
 adaption
 python-dotenv
 gunicorn
+reportlab
